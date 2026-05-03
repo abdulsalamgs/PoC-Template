@@ -14,6 +14,13 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:5173"
     API_V1_STR: str = "/api/v1"
 
+    MINIO_INTERNAL_ENDPOINT: str = "http://minio:9000"
+    MINIO_PUBLIC_ENDPOINT: str = "http://localhost:9000"
+    MINIO_ACCESS_KEY: str = "minioadmin"
+    MINIO_SECRET_KEY: str = "minioadmin"
+    MINIO_BUCKET: str = "inspection-media"
+    MINIO_USE_SSL: bool = False
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property
